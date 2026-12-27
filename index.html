@@ -1,172 +1,189 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>dopacal. 多巴胺日历</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#2B2925">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>多巴胺日历</title>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
 <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FAEFAE">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,"PingFang SC","Noto Serif SC",serif;background:#FFF9EF;color:#2B2925;line-height:1.9;-webkit-font-smoothing:antialiased}
-.wrap{max-width:680px;margin:0 auto;padding:0 16px 80px}
-.hero{padding:40px 0 12px;text-align:center}
-.calico{width:60px;height:60px;margin:0 auto 12px}
-.spot{font-size:.6rem;letter-spacing:.4em;color:#9C8F76;font-family:Courier New,monospace}
-h1{font-size:2.1rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 0}
-h1 b{color:#F783AC}
-.title{font-family:Georgia,"Noto Serif SC",serif;font-style:italic;font-size:.92rem;color:#F783AC;margin-top:4px}
-.sub{font-size:.75rem;color:#7E745E}
-.div{width:52px;height:3px;background:linear-gradient(90deg,#FF6B6B,#FFD43B,#69DB7C,#4DABF7,#9775FA);margin:13px auto 0;border-radius:99px}
-/* 年tabs */
-.tabs{display:flex;gap:7px;justify-content:center;margin-top:16px;flex-wrap:wrap}
-.tab{border:2px solid #2B2925;background:#FFF;border-radius:99px;font-size:.78rem;font-weight:800;padding:8px 16px;font-family:inherit;cursor:pointer;color:#2B2925}
-.tab.on{background:#2B2925;color:#FFF}
-.tab b{font-family:Courier New,monospace;font-size:.62rem;margin-left:4px;opacity:.7}
-/* 今天条 */
-.todaybar{margin-top:14px;border-radius:16px;padding:12px 16px;color:#2B2925;text-align:center;font-size:.78rem;font-weight:700;background:#FFFDF6;border:1.5px solid #E2D9C4;cursor:pointer}
-.todaybar span{color:#F783AC}
-/* 月历 */
-.months{display:flex;flex-direction:column;gap:12px;margin-top:16px}
-.mc{background:#FFFDF6;border:1.5px solid #E2D9C4;border-radius:18px;padding:13px 13px 11px}
-.mc .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
-.mc .mh h2{font-size:.95rem;font-weight:800}
-.mc .mh h2 i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:7px;font-style:normal}
-.mc .mh span{font-size:.6rem;color:#9C8F76;font-family:Courier New,monospace}
-.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:2px}
-.wk span{text-align:center;font-size:.56rem;color:#B9AE97;font-family:Courier New,monospace}
-.dg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.dg b{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:700;border-radius:8px;cursor:pointer;color:#3A3527;background:#FAF7EF;font-family:Courier New,monospace;padding:0}
-.dg b:active{transform:scale(.92)}
-.dg b.in{background:#FFF;border:1.5px solid var(--mc);color:#2B2925}
-.dg b.tdy{background:var(--mc);color:#FFF;border-color:var(--mc);box-shadow:0 2px 6px rgba(0,0,0,.15)}
-.dg b.dn{color:#D8CFBA;background:transparent;border:none;cursor:default}
-/* 弹卡 */
-#sheet{display:none;position:fixed;inset:0;background:rgba(43,41,37,.55);z-index:50;align-items:flex-end;justify-content:center}
-.sb{background:#FFF9EF;border-radius:26px 26px 0 0;width:100%;max-width:560px;padding:20px 20px 34px;animation:up .25s}
-@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
-.sb .big{text-align:center}
-.sb .big .dt{font-size:1.05rem;font-weight:800}
-.sb .big .wk2{font-size:.7rem;color:#7E745E;margin-top:1px}
-.four{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
-.fq{border-radius:16px;padding:14px 8px;text-align:center;color:#FFF}
-.fq .v{font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
-.fq .k{font-size:.62rem;opacity:.92;margin-top:3px}
-.fq small{display:block;font-size:.52rem;opacity:.75;font-family:Courier New,monospace}
-.f1{background:#FF6B6B}.f2{background:#4DABF7}.f3{background:#FFD43B;color:#2B2925!important}.f4{background:#69DB7C;color:#2B2925!important}
-.sb .cl{position:absolute;top:12px;right:14px;border:none;background:transparent;font-size:1rem;color:#9C8F76;cursor:pointer;font-family:inherit;padding:4px 8px}
-.sb .pos{position:relative}
-.sb .note{text-align:center;font-size:.62rem;color:#9C8F76;margin-top:14px}
-.foot{text-align:center;padding:22px 0 0;border-top:1.5px solid #E2D9C4;margin-top:28px}
-.foot p{font-size:.56rem;color:#9C8F76;line-height:2.2}
-#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(12px);background:#2B2925;color:#FFF;font-size:.74rem;font-weight:700;padding:9px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
-#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  :root{
+    --bg:#FAEFAE; --ink:#2D1B4E; --pink:#F45BA6; --cyan:#35D6D0;
+    --lime:#A8E24A; --orange:#F5A02E; --purple:#8B5CF6; --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:-apple-system,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink);
+    padding:max(18px, env(safe-area-inset-top)) clamp(26px, 8vw, 44px) 44px;
+    max-width:600px; margin:0 auto;
+  }
+  h1{font-size:44px; font-weight:900; letter-spacing:1px; margin:26px 0 22px}
+  .datechip{
+    display:inline-flex; align-items:center; gap:8px;
+    background:#fff; border:3px solid var(--purple); border-radius:20px;
+    padding:10px 18px; font-size:20px; font-weight:700;
+  }
+  .datechip input{border:none; outline:none; background:transparent; font:inherit; color:inherit; width:150px}
+  .bigdate{font-size:24px; font-weight:800; margin:22px 2px 16px}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .stat{border:3.5px solid var(--ink); border-radius:26px; padding:18px 20px; box-shadow:0 3px 0 rgba(45,27,78,.25)}
+  .stat .label{font-size:18px; font-weight:700}
+  .stat .num{font-size:56px; font-weight:900; line-height:1.15; letter-spacing:-1px}
+  .stat .sub{font-size:16px; font-weight:600; opacity:.85}
+  .pink{background:var(--pink)} .cyan{background:var(--cyan)}
+  .lime{background:var(--lime)} .orange{background:var(--orange)}
+  .monthbar{display:flex; align-items:center; justify-content:space-between; margin:30px 2px 16px}
+  .navbtn{
+    background:#fff; border:3px solid var(--purple); border-radius:18px;
+    font-size:19px; font-weight:700; color:var(--ink); padding:10px 18px; cursor:pointer;
+  }
+  .monthtitle{font-size:22px; font-weight:800}
+  .cal{background:var(--card); border-radius:28px; padding:16px 10px 20px; box-shadow:0 3px 0 rgba(45,27,78,.15)}
+  table{width:100%; border-collapse:collapse}
+  th{font-size:17px; font-weight:800; padding:10px 0}
+  th.wk{color:var(--purple)}
+  td{ text-align:center; padding:0; height:56px; font-size:20px; font-weight:700 }
+  td.wk{ color:var(--purple); font-size:16px; font-weight:800; width:36px }
+  td.day{ cursor:pointer; color:var(--ink) }
+  td.day.dim{ color:#C9C2B0; cursor:default }
+  td.day span{display:inline-flex; align-items:center; justify-content:center; min-width:44px; height:44px; border-radius:16px; padding:0 6px}
+  td.day.sel span{background:var(--pink); color:#fff}
+  td.day.today span{border:3px solid var(--orange)}
+  .note{font-size:15px; line-height:1.75; margin-top:22px; opacity:.9}
 </style>
 </head>
 <body>
-<div class="wrap">
- <header class="hero">
-  <div class="calico"><svg viewBox="0 0 100 100" width="60" height="60"><rect x="14" y="16" width="72" height="72" rx="14" fill="#FFF" stroke="#2B2925" stroke-width="6"/><rect x="14" y="16" width="72" height="20" rx="12" fill="#F783AC"/><rect x="30" y="8" width="8" height="16" rx="4" fill="#2B2925"/><rect x="62" y="8" width="8" height="16" rx="4" fill="#2B2925"/><g><rect x="24" y="44" width="12" height="12" rx="4" fill="#FFD43B"/><rect x="40" y="44" width="12" height="12" rx="4" fill="#69DB7C"/><rect x="56" y="44" width="12" height="12" rx="4" fill="#4DABF7"/><rect x="24" y="62" width="12" height="12" rx="4" fill="#9775FA"/><rect x="40" y="62" width="12" height="12" rx="4" fill="#FF6B6B"/></g></svg></div>
-  <div class="spot">DOPAMINE CALENDAR · 2026—2030</div>
-  <h1>dopacal<b>.</b> 多巴胺日历</h1>
-  <div class="title">Every day counts, twice. · 每一天都数两遍</div>
-  <div class="sub">点任意日期 → 正数第几天 · 倒数第几天 · 正数第几周 · 倒数第几周</div>
-  <div class="div"></div>
- </header>
+<h1>多巴胺日历</h1>
 
- <div class="tabs" id="tabs"></div>
- <div class="todaybar" id="todaybar" onclick="openDay(currentYear,todayM,todayD)"></div>
- <div class="months" id="months"></div>
+<div class="datechip">📅 <input type="date" id="datePick" aria-label="选择日期"></div>
+<div class="bigdate" id="bigDate"></div>
 
- <div class="foot">
-  <p>dopacal. 多巴胺日历 2026–2030 · 正数=从 1 月 1 日数 · 倒数=从 12 月 31 日数<br>周=每 7 天一周（第 N 周 = 第 N×6-N+1 ~ N×7 天） · 闰年自动 366 天</p>
- </div>
+<div class="grid">
+  <div class="stat pink"><div class="label"><span id="y1"></span> 年第几天</div><div class="num" id="d1">–</div><div class="sub" id="d1s"></div></div>
+  <div class="stat cyan"><div class="label">倒数第几天</div><div class="num" id="d2">–</div><div class="sub" id="d2s"></div></div>
+  <div class="stat lime"><div class="label"><span id="y2"></span> 年第几周</div><div class="num" id="w1">–</div><div class="sub" id="w1s"></div></div>
+  <div class="stat orange"><div class="label">倒数第几周</div><div class="num" id="w2">–</div><div class="sub" id="w2s"></div></div>
 </div>
-<div id="sheet" onclick="if(event.target===this)closeSheet()">
- <div class="sb pos">
-  <button class="cl" onclick="closeSheet()">✕</button>
-  <div class="big"><div class="dt" id="sdDt">—</div><div class="wk2" id="sdWk">—</div></div>
-  <div class="four">
-   <div class="fq f1"><div class="v" id="sd1">—</div><div class="k">今年正数第几天<small>DAY FROM JAN 1</small></div></div>
-   <div class="fq f2"><div class="v" id="sd2">—</div><div class="k">今年倒数第几天<small>DAYS TO DEC 31</small></div></div>
-   <div class="fq f3"><div class="v" id="sd3">—</div><div class="k">正数第几周<small>WEEK FROM JAN 1</small></div></div>
-   <div class="fq f4"><div class="v" id="sd4">—</div><div class="k">倒数第几周<small>WEEKS TO DEC 31</small></div></div>
-  </div>
-  <div class="note" id="sdNote">—</div>
- </div>
+
+<div class="monthbar">
+  <button class="navbtn" id="prev">上一月</button>
+  <div class="monthtitle" id="monthTitle"></div>
+  <button class="navbtn" id="next">下一月</button>
 </div>
-<div id="toast"></div>
+<div class="cal"><table id="calTable"></table></div>
+
+<p class="note">周数按 ISO 8601：周一为一周开始，含当年第一个周四的那周是第 1 周。所以年初几天可能算作上一年的最后一周。倒数均把当天（当周）算在内。</p>
+
 <script>
-var YEARS=[2026,2027,2028,2029,2030];
-var MC=['#FF6B6B','#FFA94D','#FFD43B','#A9E34B','#69DB7C','#38D9A9','#3BC9DB','#4DABF7','#9775FA','#F783AC','#FF8787','#FFC078'];
-var MN=['一月 JAN','二月 FEB','三月 MAR','四月 APR','五月 MAY','六月 JUN','七月 JUL','八月 AUG','九月 SEP','十月 OCT','十一月 NOV','十二月 DEC'];
-var WD=['日','一','二','三','四','五','六'];
-var WDF=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
-var NOW=new Date();
-var todayY=NOW.getFullYear(),todayM=NOW.getMonth(),todayD=NOW.getDate();
-var currentYear=YEARS.indexOf(todayY)>=0?todayY:2026;
-function $(i){return document.getElementById(i)}
-function isLeap(y){return (y%4===0&&y%100!==0)||y%400===0}
-function yTotal(y){return isLeap(y)?366:365}
-function doy(y,m,d){return Math.floor((Date.UTC(y,m,d)-Date.UTC(y,0,1))/86400000)+1}
-function mdays(y,m){return new Date(y,m+1,0).getDate()}
-function ceil7(n){return Math.ceil(n/7)}
-/* 渲染 */
-function renderTabs(){
- $('tabs').innerHTML=YEARS.map(function(y){
-  return '<button class="tab'+(y===currentYear?' on':'')+'" onclick="setYear('+y+')">'+y+'<b>'+(isLeap(y)?366:365)+'</b></button>';
- }).join('');
+"use strict";
+const WEEK_HEAD = ["周","一","二","三","四","五","六","日"];
+const pad = n => String(n).padStart(2,"0");
+const isoStr = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+
+// ISO 8601 周号（周一为首日）
+function isoWeek(d){
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const dayNum = (t.getUTCDay()+6)%7;            // 周一=0
+  t.setUTCDate(t.getUTCDate()-dayNum+3);          // 本周四
+  const isoYear = t.getUTCFullYear();
+  const firstThu = new Date(Date.UTC(isoYear,0,4));
+  const fDayNum = (firstThu.getUTCDay()+6)%7;
+  firstThu.setUTCDate(firstThu.getUTCDate()-fDayNum+3); // 第1周的周四
+  return { week: 1+Math.round((t-firstThu)/(7*864e5)), isoYear };
 }
-function setYear(y){currentYear=y;renderTabs();renderMonths();paintToday()}
-function renderMonths(){
- var html='';
- for(var m=0;m<12;m++){
-  html+='<div class="mc" style="--mc:'+MC[m]+'"><div class="mh"><h2><i style="background:'+MC[m]+'"></i>'+MN[m]+'</h2><span>'+(m+1)+'/12 · '+mdays(currentYear,m)+'天</span></div><div class="wk">'+WD.map(function(w){return '<span>'+w+'</span>'}).join('')+'</div><div class="dg">'+dayGrid(m)+'</div></div>';
- }
- $('months').innerHTML=html;
- bindDays();
+function isoWeeksInYear(y){
+  const p = new Date(Date.UTC(y,11,28));          // 12-28 恒在最后一周
+  return isoWeek(p).week;
 }
-function dayGrid(m){
- var first=new Date(currentYear,m,1).getDay();
- var n=mdays(currentYear,m);
- var cells=[];
- for(var i=0;i<first;i++)cells.push('<b class="dn"></b>');
- for(var d=1;d<=n;d++){
-  var cls='in';
-  if(currentYear===todayY&&m===todayM&&d===todayD)cls='tdy';
-  cells.push('<b data-m="'+m+'" data-d="'+d+'" class="'+cls+'">'+d+'</b>');
- }
- var used=first+n;
- while(used%7!==0){cells.push('<b class="dn"></b>');used++}
- return cells.join('');
+function dayOfYear(d){
+  const start = new Date(d.getFullYear(),0,1);
+  return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate()) - start)/864e5)+1;
 }
-function bindDays(){
- document.querySelectorAll('.dg b.in').forEach(function(el){
-  el.onclick=function(){openDay(currentYear,+el.getAttribute('data-m'),+el.getAttribute('data-d'))};
- });
+const isLeap = y => (y%4===0 && y%100!==0) || y%400===0;
+
+let selected = new Date();     // 统计口径的日期
+let viewYM = new Date();       // 月历显示的年月
+
+function renderStats(){
+  const d = selected, y = d.getFullYear();
+  const totalDays = isLeap(y)?366:365;
+  const doy = dayOfYear(d);
+  const {week} = isoWeek(d);
+  const totalWeeks = isoWeeksInYear(y);
+  document.getElementById("y1").textContent = y;
+  document.getElementById("y2").textContent = y;
+  document.getElementById("d1").textContent = doy;
+  document.getElementById("d1s").textContent = "共 "+totalDays+" 天";
+  document.getElementById("d2").textContent = totalDays-doy+1;
+  document.getElementById("d2s").textContent = "之后还有 "+(totalDays-doy)+" 天";
+  document.getElementById("w1").textContent = week;
+  document.getElementById("w1s").textContent = "共 "+totalWeeks+" 周";
+  document.getElementById("w2").textContent = totalWeeks-week+1;
+  document.getElementById("w2s").textContent = "之后还有 "+(totalWeeks-week)+" 周";
+  document.getElementById("bigDate").textContent =
+    y+" 年 "+(d.getMonth()+1)+" 月 "+d.getDate()+" 日  星期"+"日一二三四五六".charAt(d.getDay());
+  document.getElementById("datePick").value = isoStr(d);
 }
-function openDay(y,m,d){
- var dt=new Date(y,m,d);
- var t=doy(y,m,d),total=yTotal(y),back=total-t+1;
- $('sdDt').textContent=y+' 年 '+(m+1)+' 月 '+d+' 日';
- $('sdWk').textContent=WDF[dt.getDay()]+' · '+mdays(y,m)+' 天的那个月';
- $('sd1').textContent=t;
- $('sd2').textContent=back;
- $('sd3').textContent=ceil7(t);
- $('sd4').textContent=ceil7(back);
- $('sdNote').textContent=y+' 年共 '+total+' 天'+(isLeap(y)?'（闰年）':'')+' · 这一天已过 '+(t-1)+' 天，还剩 '+(back-1)+' 天';
- $('sheet').style.display='flex';
+
+function renderCal(){
+  const y = viewYM.getFullYear(), m = viewYM.getMonth();
+  document.getElementById("monthTitle").textContent = y+" 年 "+(m+1)+" 月";
+  const today = new Date();
+  const first = new Date(y,m,1);
+  const lead = (first.getDay()+6)%7;              // 周一首
+  // 从含 1 号那周的周一开始，铺满整周
+  const gridStart = new Date(y,m,1-lead);
+  const rows = Math.ceil((lead+new Date(y,m+1,0).getDate())/7);
+  let html = "<tr>";
+  for(const h of WEEK_HEAD) html += "<th"+(h==="周"?' class="wk"':"")+">"+h+"</th>";
+  html += "</tr>";
+  for(let r=0;r<rows;r++){
+    html += "<tr>";
+    const rowStart = new Date(gridStart); rowStart.setDate(gridStart.getDate()+r*7);
+    html += '<td class="wk">'+isoWeek(rowStart).week+"</td>";
+    for(let c=0;c<7;c++){
+      const dt = new Date(gridStart); dt.setDate(gridStart.getDate()+r*7+c);
+      const inMonth = dt.getMonth()===m;
+      const cls = ["day"];
+      if(!inMonth) cls.push("dim");
+      if(isoStr(dt)===isoStr(today)) cls.push("today");
+      if(isoStr(dt)===isoStr(selected)) cls.push("sel");
+      html += '<td class="'+cls.join(" ")+'"'+(inMonth?' data-d="'+isoStr(dt)+'"':"")+
+              "><span>"+dt.getDate()+"</span></td>";
+    }
+    html += "</tr>";
+  }
+  document.getElementById("calTable").innerHTML = html;
 }
-function closeSheet(){$('sheet').style.display='none'}
-function paintToday(){
- var inRange=YEARS.indexOf(todayY)>=0;
- var t=doy(todayY,todayM,todayD),total=yTotal(todayY),back=total-t+1;
- $('todaybar').innerHTML=inRange?'今天是 '+todayY+' 年 <span>'+t+'</span> 月来的第 <span>'+t+'</span> 天 · 倒数第 <span>'+back+'</span> 天 · 第 <span>'+ceil7(t)+'</span> 周 · 倒数第 <span>'+ceil7(back)+'</span> 周 · <span>点我再看一次</span>':'今天 ('+todayY+') 不在 2026–2030 范围内 · 但日历照常快乐';
+
+function shiftMonth(n){
+  viewYM = new Date(viewYM.getFullYear(), viewYM.getMonth()+n, 1);
+  renderCal();
 }
-renderTabs();renderMonths();paintToday();
+
+document.getElementById("prev").addEventListener("click",()=>shiftMonth(-1));
+document.getElementById("next").addEventListener("click",()=>shiftMonth(1));
+document.getElementById("datePick").addEventListener("change",e=>{
+  const v = e.target.value;
+  if(!v) return;
+  const [yy,mm,dd] = v.split("-").map(Number);
+  selected = new Date(yy,mm-1,dd);
+  viewYM = new Date(yy,mm-1,1);
+  renderStats(); renderCal();
+});
+document.getElementById("calTable").addEventListener("click",e=>{
+  const td = e.target.closest("td.day");
+  if(!td || !td.dataset.d) return;
+  const [yy,mm,dd] = td.dataset.d.split("-").map(Number);
+  selected = new Date(yy,mm-1,dd);
+  renderStats(); renderCal();
+});
+
+renderStats();
+renderCal();
 </script>
 </body>
 </html>

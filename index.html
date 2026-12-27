@@ -26,7 +26,7 @@
     background:#fff; border:3px solid var(--purple); border-radius:20px;
     padding:10px 18px; font-size:20px; font-weight:700;
   }
-  .datechip input{border:none; outline:none; background:transparent; font:inherit; color:inherit; width:124px}
+  .datechip input{border:none; outline:none; background:transparent; font:inherit; color:inherit; width:152px}
   .bigdate{font-size:21px; font-weight:800; margin:18px 2px 14px}
   .grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
   .stat{border:3.5px solid var(--ink); border-radius:24px; padding:14px 14px; box-shadow:0 3px 0 rgba(45,27,78,.25)}
@@ -41,15 +41,15 @@
     font-size:16px; font-weight:700; color:var(--ink); padding:8px 13px; cursor:pointer; white-space:nowrap;
   }
   .monthtitle{font-size:18px; font-weight:800; white-space:nowrap}
-  .cal{background:var(--card); border-radius:22px; padding:12px 6px 14px; box-shadow:0 3px 0 rgba(45,27,78,.15)}
+  .cal{background:var(--card); border-radius:26px; padding:14px 8px 16px; box-shadow:0 3px 0 rgba(45,27,78,.15)}
   table{width:100%; border-collapse:collapse; table-layout:fixed}
-  th{font-size:13px; font-weight:800; padding:6px 0}
+  th{font-size:13px; font-weight:800; padding:5px 0}
   th.wk{color:var(--purple)}
-  td{ text-align:center; padding:0; height:44px; font-size:16px; font-weight:700 }
+  td{ text-align:center; padding:0; height:40px; font-size:16px; font-weight:700 }
   td.wk{ color:var(--purple); font-size:12px; font-weight:800; width:26px }
   td.day{ cursor:pointer; color:var(--ink) }
   td.day.dim{ color:#C9C2B0; cursor:default }
-  td.day span{display:inline-flex; align-items:center; justify-content:center; width:100%; max-width:42px; height:38px; border-radius:14px; padding:0 2px}
+  td.day span{display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:50%; padding:0; margin:0 auto}
   td.day.sel span{background:var(--pink); color:#fff}
   td.day.today span{border:3px solid var(--orange)}
   .note{font-size:13px; line-height:1.7; margin-top:18px; opacity:.9}
@@ -152,7 +152,7 @@ function renderCal(){
       if(isoStr(dt)===isoStr(today)) cls.push("today");
       if(isoStr(dt)===isoStr(selected)) cls.push("sel");
       html += '<td class="'+cls.join(" ")+'"'+(inMonth?' data-d="'+isoStr(dt)+'"':"")+
-              "><span>"+dt.getDate()+"</span></td>";
+              ">"+(inMonth?"<span>"+dt.getDate()+"</span>":"")+"</td>";
     }
     html += "</tr>";
   }
